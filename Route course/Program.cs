@@ -47,32 +47,26 @@ namespace Route_course
             DeliveryAddress addr2 = new DeliveryAddress("Giza", "Dokki St", 5);
             DeliveryAddress addr3 = new DeliveryAddress("Alex", "Smouha", 20);
 
-            // a, b, c. Create shipments
             StandardShipment s1 = new StandardShipment("SH001", "Laptop", 3, 80, addr1);
             ExpressShipment s2 = new ExpressShipment("SH002", "Mobile Phone", 2, 60, addr2, 30);
             InternationalShipment s3 = new InternationalShipment("SH003", "Television", 8, 120, addr3, "Germany", 100);
 
-            // d. Add all shipments to the DeliveryCenter
             center.AddShipment(s1);
             center.AddShipment(s2);
             center.AddShipment(s3);
 
-            // e. Print all shipment details
+
             center.PrintAllShipments();
 
-            // --- Assignment 04: Interfaces & Interface Polymorphism ---
 
-            // f. Print the tracking status of every shipment
             Console.WriteLine("\nTracking Status");
             center.PrintTrackingStatuses();
 
-            // g. Print the insurance cost of every shipment
             Console.WriteLine("\nInsurance");
             DeliveryReport.PrintInsurance(s1);
             DeliveryReport.PrintInsurance(s2);
             DeliveryReport.PrintInsurance(s3);
 
-            // h. Store the shipment objects in an ITrackable[] array and print their tracking statuses
             Console.WriteLine("\n--- ITrackable[] Array ---");
             ITrackable[] trackables = new ITrackable[] { s1, s2, s3 };
             foreach (ITrackable t in trackables)
@@ -80,7 +74,6 @@ namespace Route_course
                 DeliveryReport.PrintShipment(t);
             }
 
-            // i. Store the shipment objects in an IInsurable[] array and print their insurance values
             Console.WriteLine("\n--- IInsurable[] Array ---");
             IInsurable[] insurables = new IInsurable[] { s1, s2, s3 };
             foreach (IInsurable item in insurables)
@@ -90,7 +83,6 @@ namespace Route_course
 
             Console.WriteLine("\nInterface Polymorphism Demonstrated Successfully.");
 
-            // --- Existing Assignment 03 Functionality ---
             Console.WriteLine("\n--- Assignment 03 Checks ---");
             DeliveryHelper.PrintShipmentDetails(s1);
             DeliveryHelper.PrintShipmentDetails(s2);
